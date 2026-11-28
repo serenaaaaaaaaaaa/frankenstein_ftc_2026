@@ -13,12 +13,8 @@ public class OuttakeMotor {
 
     public void update(Gamepad gamepad) {
         // Intake when the left trigger is held.
-        if (gamepad.dpad_left) {
-            flywheel.setPower(-0.9);
-        }
-        // Reverse the intake when the right trigger is held.
-        else if (gamepad.dpad_right) {
-            flywheel.setPower(0.9);
+        if (gamepad.triangle) {
+            flywheel.setPower(1.0);
         }
         // Stop: When released, continuous rotation servos return to stop (0.5)
         else {
