@@ -5,7 +5,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.CRServo;
-import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import java.util.List;
@@ -38,7 +37,8 @@ public class BaseClass extends LinearOpMode {
     //private Linear linearModule;
     private Intake intakeModule;
     private Travel travelModule;
-    private Outtake outtakeModule;
+    private OuttakeServo outtakeServoModule;
+    private OuttakeMotor outtakeMotorModule;
     //private AprilTagReader aprilTagReader;
 
     // Global Variables
@@ -53,7 +53,8 @@ public class BaseClass extends LinearOpMode {
         driveModule = new Drive(frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor);
         intakeModule = new Intake(centreIntake);
         travelModule = new Travel(travelmotor);
-        outtakeModule = new Outtake(flywheel, outservo);
+        outtakeServoModule = new OuttakeServo(outservo);
+        outtakeMotorModule = new OuttakeMotor(flywheel);
 
 
         telemetry.addData("Status", "Initialized. Ready to start.");
@@ -69,7 +70,8 @@ public class BaseClass extends LinearOpMode {
             driveModule.update(gamepad1); // Left stick drives, bumpers scale speed
             intakeModule.update(gamepad1);
             travelModule.update(gamepad1);
-            outtakeModule.update(gamepad1  );
+            outtakeServoModule.update(gamepad1  );
+            outtakeMotorModule.update(gamepad1);
 
             // Display status and telemetry profiles
             telemetry.addData("Status", "Running");
