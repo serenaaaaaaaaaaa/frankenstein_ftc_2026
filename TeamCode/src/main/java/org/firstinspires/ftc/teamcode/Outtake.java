@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.CRServo;
 
 public class Outtake {
     private final DcMotor flywheel;
@@ -13,18 +12,24 @@ public class Outtake {
         this.flywheel = flywheel;
         this.outservo = outservo;
     }
-
-    public void update(Gamepad gamepad1) {
-        if (gamepad1.dpad_up) {
-            outservo.setPower(1.0);
-            flywheel.setPower(-0.9);
+    public void update(Gamepad gamepad) {
+        if (gamepad.dpad_left) {
+            flywheel.setPower(0.5);
         }
-        else if (gamepad1.dpad_down) {
-            outservo.setPower(0.0);
-            flywheel.setPower(-0.9);
+        else if (gamepad.dpad_right) {
+            flywheel.setPower(-0.5);
         }
         else {
             flywheel.setPower(0.0);
+        }
+
+        if (gamepad.dpad_up) {
+            outservo.setPower(0.5);
+        }
+        else if (gamepad.dpad_down) {
+            outservo.setPower(-0.5);
+        }
+        else {
             outservo.setPower(0.0);
         }
     }

@@ -53,12 +53,11 @@ public class BaseClass extends LinearOpMode {
         driveModule = new Drive(frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor);
         intakeModule = new Intake(centreIntake);
         travelModule = new Travel(travelmotor);
-        if (flywheel != null && outservo != null) {
-            outtakeModule = new Outtake(flywheel, outservo);
-        }
+        outtakeModule = new Outtake(flywheel, outservo);
+
 
         telemetry.addData("Status", "Initialized. Ready to start.");
-        telemetry.addData("Outtake", outtakeModule == null ? "Check flywheel and outservo" : "Ready");
+        // telemetry.addData("Outtake", outtakeModule == null ? "Check flywheel and outtake servo" : "Ready");
         telemetry.update();
 
         waitForStart();
@@ -70,25 +69,22 @@ public class BaseClass extends LinearOpMode {
             driveModule.update(gamepad1); // Left stick drives, bumpers scale speed
             intakeModule.update(gamepad1);
             travelModule.update(gamepad1);
-            if (outtakeModule != null) outtakeModule.update(gamepad1);
+            outtakeModule.update(gamepad1  );
 
             // Display status and telemetry profiles
             telemetry.addData("Status", "Running");
             telemetry.addData("Drive speed", "%.0f%%", driveModule.speedMultiplier * 100);
-            if (outtakeModule != null) {
-                double servoPosition = outservo.getPower();
-                telemetry.addData("Outtake servo target", "%.2f (%.0f%%)", servoPosition, servoPosition * 100);
-                double power = flywheel.getPower();
-                telemetry.addData("Flywheel command", power < 0 ? "Forward" : power > 0 ? "Reverse" : "Off");
-            } else {
-                telemetry.addData("Outtake", "Check flywheel and outservo configuration");
-            }
+            double servoPower = outservo.getPower();
+            telemetry.addData("Outtake servo target", "%.2f (%.0f%%)", servoPower, servoPower * 100);
+            double power = flywheel.getPower();
+            telemetry.addData("Flywheel status", power < 0 ? "Forward" : power > 0 ? "Reverse" : "Off");
+
             telemetry.update();
         }
 
         // 4. Cleanup: Auto-retract linear slides when the user stops the OpMode
-        telemetry.addData("Status", "Retracting Slides Safely...");
-        telemetry.update();
+        // telemetry.addData("Status", "Retracting Slides Safely...");
+        //  telemetry.update();
     }
 
     /**
@@ -117,12 +113,11 @@ public class BaseClass extends LinearOpMode {
 
         travelmotor = hardwareMap.get(DcMotor.class, "travelmotor");
 
-        flywheel = hardwareMap.tryGet(DcMotor.class, "flywheel");
-        outservo = hardwareMap.tryGet(CRServo.class, "outservo");
-        if (flywheel != null) flywheel.setPower(0);
+        flywheel = hardwareMap.get(DcMotor.class, "flywheel");
+        outservo = hardwareMap.get(CRServo.class, "outservo");
 
         //aprilTagReader = new AprilTagReader(hardwareMap);
-        
+
         // Encoders initialization is fully handled internally by the Linear class constructor
     }
 }
