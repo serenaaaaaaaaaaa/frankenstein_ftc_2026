@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import java.util.List;
@@ -24,6 +25,8 @@ public class BaseClass extends LinearOpMode {
 
     // Intake Motors
     protected DcMotor centreIntake = null;
+    protected CRServo leftIntake = null;
+    protected CRServo rightIntake = null;
 
     //Travel Motors
     protected DcMotor travelmotor = null;
@@ -51,7 +54,7 @@ public class BaseClass extends LinearOpMode {
 
         // 2. Initialize the system modules
         driveModule = new Drive(frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor);
-        intakeModule = new Intake(centreIntake);
+        intakeModule = new Intake(centreIntake, leftIntake, rightIntake);
         travelModule = new Travel(travelmotor);
         outtakeServoModule = new OuttakeServo(outservo);
         outtakeMotorModule = new OuttakeMotor(flywheel);
@@ -70,7 +73,7 @@ public class BaseClass extends LinearOpMode {
             driveModule.update(gamepad1); // Left stick drives, bumpers scale speed
             intakeModule.update(gamepad1);
             travelModule.update(gamepad1);
-            outtakeServoModule.update(gamepad1  );
+            outtakeServoModule.update(gamepad1);
             outtakeMotorModule.update(gamepad1);
 
             // Display status and telemetry profiles
@@ -112,6 +115,8 @@ public class BaseClass extends LinearOpMode {
         frontRightMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
 
         centreIntake = hardwareMap.get(DcMotor.class, "centreIntake");
+        leftIntake = hardwareMap.get(CRServo.class, "leftIntake");
+        rightIntake = hardwareMap.get(CRServo.class, "rightIntake");
 
         travelmotor = hardwareMap.get(DcMotor.class, "travelmotor");
 

@@ -14,11 +14,10 @@ public class OuttakeMotor {
     public void update(Gamepad gamepad) {
         // Intake when the left trigger is held.
         if (gamepad.triangle) {
-            flywheel.setPower(1.0);
+            flywheel.setPower(0.8);
         }
-        // Stop: When released, continuous rotation servos return to stop (0.5)
-        else {
-            flywheel.setPower(0.0);
+        else{
+            flywheel.setPower(0);
         }
     }
 }

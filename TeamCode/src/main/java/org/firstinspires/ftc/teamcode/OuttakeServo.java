@@ -12,8 +12,11 @@ public class OuttakeServo {
     }
     public void update(Gamepad gamepad) {
 
-        if (gamepad.square) {
+        if (gamepad.dpad_up) {
             outservo.setPower(0.5);
+        }
+        else if (gamepad.dpad_down) {
+            outservo.setPower(-0.5);
         }
         else {
             outservo.setPower(0.0);

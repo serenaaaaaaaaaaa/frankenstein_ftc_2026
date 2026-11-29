@@ -1,10 +1,8 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.Range;
-import com.qualcomm.robotcore.hardware.ImuOrientationOnRobot;
 
 /**
  * Drive Module: Handles the math and logic for Mecanum movement.
@@ -40,24 +38,24 @@ public class Drive {
         boolean currentRB = gamepad.right_bumper;
         boolean currentLB = gamepad.left_bumper;
 
-        if (currentLB && !lastLB) {
+        if (currentRB && !lastRB) {
             speedMultiplier = Math.min(1.0, speedMultiplier + 0.1);
         }
-        if (currentRB && !lastRB) {
+        if (currentLB && !lastLB) {
             speedMultiplier = Math.max(0.1, speedMultiplier - 0.1);
         }
 
         lastRB = currentRB;
         lastLB = currentLB;
 
-        double drive = gamepad.left_stick_y * -1;
-        double turn = gamepad.right_stick_x;
-        double strafe = gamepad.left_stick_x;
+        double drive = gamepad.left_stick_x * 1;
+        double strafe = gamepad.right_stick_x;
+        double turn = gamepad.left_stick_y * -1;
 
         double fLeftPow = Range.clip((drive + turn + strafe) * speedMultiplier, -1, 1);
-        double bLeftPow = Range.clip((drive + turn - strafe) * speedMultiplier, -1, 1);
+        double bLeftPow = Range.clip((drive - turn + strafe) * speedMultiplier, -1, 1);
         double fRightPow = Range.clip((drive - turn - strafe) * speedMultiplier, -1, 1);
-        double bRightPow = Range.clip((drive - turn + strafe) * speedMultiplier, -1, 1);
+        double bRightPow = Range.clip((drive + turn - strafe) * speedMultiplier, -1, 1);
 
         frontLeftMotor.setPower(fLeftPow);
         backLeftMotor.setPower(bLeftPow);
